@@ -3,16 +3,17 @@
   const btn = document.getElementById('music-btn');
   const au = new Audio('cancion-alisson.mp3');
   au.loop = true; au.preload = 'auto';
+  const brillo = new Audio('brillo.mp3'); brillo.preload = 'auto';
   let volver = false;
   const pinta = () => { const p = !au.paused; btn.classList.toggle('is-playing', p); btn.setAttribute('aria-pressed', p); btn.setAttribute('aria-label', p ? 'Pausar música' : 'Reproducir música'); };
   au.addEventListener('play', pinta); au.addEventListener('pause', pinta);
   const play = () => au.play().catch(pinta);
   btn.addEventListener('click', () => { au.paused ? play() : au.pause(); });
-  document.addEventListener('story:opening', play, { once: true });
+  document.addEventListener('story:opening', () => { brillo.play().catch(() => {}); play(); }, { once: true });
   document.addEventListener('story:open', () => { btn.hidden = false; }, { once: true });
   // Se calla si la persona cambia de app o bloquea el celular, y sigue al volver
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { volver = !au.paused; au.pause(); } else if (volver) play();
+    if (document.hidden) { brillo.pause(); volver = !au.paused; au.pause(); } else if (volver) play();
   });
 }
 // Confirmación: el enlace de WhatsApp lleva el nombre escrito
