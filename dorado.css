@@ -1,0 +1,8 @@
+/* Letras que estaban en vino: ahora en dorado */
+html[data-letras] .ds-day,html[data-letras] .place-city,html[data-letras] .it-h,html[data-letras] .cal-wd.is-sun,html[data-letras] .countdown-done{color:var(--letra)!important}
+html[data-letras] .drop-cap:first-letter{color:var(--letra)!important}
+html[data-letras=dorado]{--letra:#a87000}
+html[data-letras] .ds-day{background:var(--deg);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 2px 1px #7a4d0047)}
+html[data-letras=dorado]{--deg:linear-gradient(170deg,#e3ad2c 5%,#b67c0c 50%,#8a5a00 95%)}
+html[data-letras] .drop-cap:first-letter{text-shadow:1px 2px 0 #f6d77a99!important}
+html[data-letras=dorado] .drop-cap:first-letter{color:#c68a10!important}

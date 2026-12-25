@@ -1,7 +1,7 @@
 // Música de fondo: empieza al tocar el libro, se repite y no muestra ningún reproductor.
 {
   const btn = document.getElementById('music-btn');
-  const au = new Audio('cancion-alisson.mp3');
+  const au = new Audio('cancion-completa.mp3');
   au.loop = true; au.preload = 'auto';
   const brillo = new Audio('brillo.mp3'); brillo.preload = 'auto';
   let volver = false;
